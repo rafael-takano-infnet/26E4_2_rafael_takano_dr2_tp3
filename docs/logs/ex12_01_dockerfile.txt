@@ -1,0 +1,44 @@
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3/ex12$ ls -l
+total 8
+-rw-r--r-- 1 yorhadev yorhadev 427 Dec 16 21:07 Dockerfile
+-rw-r--r-- 1 yorhadev yorhadev 878 Dec 16 21:07 app.py
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3/ex12$ cat Dockerfile
+# Imagem base mínima com Python
+FROM python:3.13-alpine
+
+LABEL org.opencontainers.image.title="tp3-app" \
+      org.opencontainers.image.description="Aplicacao minima - DR2 TP3 Exercicio 12"
+
+# Diretório de trabalho dentro do container
+WORKDIR /app
+
+# Copia a aplicação para a imagem
+COPY app.py .
+
+# Executa como usuário sem privilégios
+RUN adduser -D -H appuser
+USER appuser
+
+EXPOSE 8000
+CMD ["python", "-u", "app.py"]
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3/ex12$ head -20 app.py
+"""Aplicação mínima para o Exercício 12: servidor HTTP que informa onde está rodando."""
+import os
+import platform
+import socket
+from http.server import BaseHTTPRequestHandler, HTTPServer
+
+
+class Handler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        body = (
+            "Ola do container DR2 TP3!\n"
+            f"hostname={socket.gethostname()}\n"
+            f"pid={os.getpid()}\n"
+            f"python={platform.python_version()}\n"
+            f"kernel={platform.release()}\n"
+        ).encode()
+        self.send_response(200)
+        self.send_header("Content-Type", "text/plain; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()

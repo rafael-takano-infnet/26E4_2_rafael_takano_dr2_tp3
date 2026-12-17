@@ -1,0 +1,73 @@
+EXERCÍCIO 11 - Operações realizadas no vi/vim
+Arquivo editado: ex11/config_vi.txt   (criado exclusivamente no vim 9.1)
+Registro bruto das teclas: ex11/vi_keystrokes.log (gerado pela opção -W do vim)
+Evidências: docs/screenshots/ex11_01_abrir.png ... ex11_10_wq_resultado.png
+Automação: tools/vi_session.sh (envia as teclas a um vim real dentro do tmux
+           e captura a tela após cada etapa)
+
+----------------------------------------------------------------------
+SEQUÊNCIA DE COMANDOS/ATALHOS E FINALIDADE
+----------------------------------------------------------------------
+#  | Comando / atalho               | Modo          | Finalidade
+---+--------------------------------+---------------+--------------------------------------------------
+1  | vim -W ex11/vi_keystrokes.log ex11/config_vi.txt | shell | Abre (cria) o arquivo no vim e grava as teclas digitadas
+2  | :set number hlsearch  <Enter>  | linha de cmd  | Mostra números de linha e destaca resultados de busca
+3  | i                              | normal->insert| Insere texto ANTES do cursor (início do arquivo vazio)
+   | [server] ... user = admin      | inserção      | Digita 7 linhas de configuração estruturada (estilo INI)
+   | <Esc>                          | insert->normal| Volta ao modo normal
+4  | gg                             | normal        | Vai para a primeira linha
+5  | O                              | normal->insert| Abre nova linha ACIMA da atual (cabeçalho/comentário)
+   | <Esc>                          |               | Volta ao modo normal
+6  | /log_level <Enter>             | normal        | Busca o termo "log_level" (navegação)
+7  | o                              | normal->insert| Abre nova linha ABAIXO da atual -> "timeout = 30"
+   | <Esc>                          |               |
+8  | /port <Enter>  $  a            | normal->insert| Vai à linha "port", ao fim dela ($) e acrescenta texto
+   |                                |               | DEPOIS do cursor (a) -> "   # porta HTTP"
+   | <Esc>                          |               |
+9  | /^host = 127 <Enter>           | normal        | Posiciona na linha "host = 127.0.0.1" (regex ^ = início)
+10 | yy                             | normal        | Copia (yank) a linha inteira para o registrador
+11 | G                              | normal        | Vai para a última linha do arquivo
+12 | p                              | normal        | Cola a linha copiada ABAIXO da posição atual
+13 | /^user <Enter>                 | normal        | Localiza a linha "user = admin"
+14 | dd                             | normal        | Apaga a linha inteira (e a guarda no registrador)
+15 | u                              | normal        | Desfaz (undo) a última alteração -> linha volta
+16 | Ctrl-r                         | normal        | Refaz (redo) -> a linha é apagada novamente
+17 | gg  /log_level <Enter>         | normal        | Busca o termo "log_level" (destacado por hlsearch);
+   |                                |               | n / N iriam para a próxima/anterior ocorrência
+18 | :%s/\<host\>/hostname/g <Enter>| linha de cmd  | Substitui TODAS as ocorrências da palavra "host" por
+   |                                |               | "hostname" em todo o arquivo (% = todas as linhas,
+   |                                |               | g = todas por linha, \< \> = palavra inteira, para
+   |                                |               | não alterar "localhost"). Vim: "3 substitutions on 3 lines"
+19 | :wq <Enter>                    | linha de cmd  | Grava o arquivo (w) e sai do editor (q)
+
+Requisitos atendidos:
+ a) inserção em pontos distintos com comandos diferentes: i, O, o, a
+ b) yank/put de linha completa: yy + p
+ c) remoção de linha inteira: dd
+ d) undo/redo: u e Ctrl-r
+ 4) busca: /log_level, /port, /^host = 127, /^user
+ 5) substituição global: :%s/\<host\>/hostname/g
+ 6) salvar e sair explicitamente: :wq
+
+----------------------------------------------------------------------
+CONTEÚDO FINAL DE ex11/config_vi.txt
+----------------------------------------------------------------------
+# config_vi.txt - arquivo criado no vi (DR2 TP3)
+[server]
+hostname = 127.0.0.1
+port = 8080   # porta HTTP
+log_level = info
+timeout = 30
+[database]
+hostname = localhost
+hostname = 127.0.0.1
+
+----------------------------------------------------------------------
+OBSERVAÇÕES
+----------------------------------------------------------------------
+- A primeira tentativa usou :%s/host/hostname/g e transformou "localhost" em
+  "localhostname"; por isso o padrão final usa limites de palavra \< \>. É um
+  exemplo de por que substituições globais em arquivos de configuração devem
+  ser feitas com padrões precisos (e conferidas antes do :wq).
+- O vim foi iniciado com --clean (sem vimrc do usuário) para que apenas os
+  atalhos padrão do vi/vim fossem usados.

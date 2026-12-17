@@ -1,0 +1,13 @@
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ unshare --user --map-root-user --pid --fork --mount-proc --uts bash -c 'hostname tp3-container; echo "hostname=$(hostname) uid=$(id -u)"; ps -o pid,user,cmd; readlink /proc/self/ns/pid /proc/self/ns/uts /proc/self/ns/user'
+hostname=tp3-container uid=0
+    PID USER     CMD
+      1 root     bash -c hostname tp3-container; echo "hostname=$(hostname) uid=$(id -u)"; ps -o pid,user,cmd; readlink /proc/self/ns/pid /p
+      5 root     ps -o pid,user,cmd
+pid:[4026533236]
+uts:[4026533235]
+user:[4026533233]
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ hostname; readlink /proc/self/ns/pid /proc/self/ns/uts /proc/self/ns/user
+DESKTOP-L9N6FJR
+pid:[4026532225]
+uts:[4026532224]
+user:[4026531837]

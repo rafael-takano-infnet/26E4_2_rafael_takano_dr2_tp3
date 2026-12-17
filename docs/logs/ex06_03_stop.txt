@@ -1,0 +1,11 @@
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ systemctl --user stop tp3-heartbeat
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ systemctl --user status tp3-heartbeat --no-pager -n 4; systemctl --user is-active tp3-heartbeat
+○ tp3-heartbeat.service - TP3 Heartbeat - servico nao critico de demonstracao
+     Loaded: loaded (/home/yorhadev/.config/systemd/user/tp3-heartbeat.service; disabled; preset: enabled)
+     Active: inactive (dead)
+
+Dec 16 21:02:54 DESKTOP-L9N6FJR tp3-heartbeat.sh[18652]: heartbeat 21:02:54
+Dec 16 21:02:55 DESKTOP-L9N6FJR tp3-heartbeat.sh[18652]: tp3-heartbeat recebeu SIGTERM, encerrando (PID 18652)
+Dec 16 21:02:55 DESKTOP-L9N6FJR systemd[370]: Stopping tp3-heartbeat.service - TP3 Heartbeat - servico nao critico de demonstracao...
+Dec 16 21:02:55 DESKTOP-L9N6FJR systemd[370]: Stopped tp3-heartbeat.service - TP3 Heartbeat - servico nao critico de demonstracao.
+inactive

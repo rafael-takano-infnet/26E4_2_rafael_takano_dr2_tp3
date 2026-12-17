@@ -1,0 +1,44 @@
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ systemctl is-system-running
+degraded
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ systemctl list-units --type=service --state=running --no-pager --no-legend | head -20
+  chrony.service              loaded active running chrony, an NTP client/server
+  cron.service                loaded active running Regular background program processing daemon
+  dbus.service                loaded active running D-Bus System Message Bus
+  networkd-dispatcher.service loaded active running Dispatcher daemon for systemd-networkd
+  packagekit.service          loaded active running PackageKit Daemon
+  polkit.service              loaded active running Authorization Manager
+  rsyslog.service             loaded active running System Logging Service
+  systemd-journald.service    loaded active running Journal Service
+  systemd-logind.service      loaded active running User Login Management
+  systemd-resolved.service    loaded active running Network Name Resolution
+  systemd-udevd.service       loaded active running Rule-based Manager for Device Events and Files
+  unattended-upgrades.service loaded active running Unattended Upgrades Shutdown
+  user@0.service              loaded active running User Manager for UID 0
+  user@1000.service           loaded active running User Manager for UID 1000
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ systemctl list-units --type=service --all --state=inactive --no-pager --no-legend | head -15
+  apparmor.service                            loaded    inactive dead Load AppArmor profiles
+  apport-autoreport.service                   loaded    inactive dead Process error reports when automatic reporting is enabled
+  apport.service                              loaded    inactive dead automatic crash report generation
+  apt-daily-upgrade.service                   loaded    inactive dead Daily apt upgrade and clean activities
+  apt-daily.service                           loaded    inactive dead Daily apt download activities
+● connman.service                             not-found inactive dead connman.service
+● console-getty.service                       masked    inactive dead console-getty.service
+● console-screen.service                      not-found inactive dead console-screen.service
+● display-manager.service                     not-found inactive dead display-manager.service
+  dmesg.service                               loaded    inactive dead Save initial kernel messages after boot
+  dpkg-db-backup.service                      loaded    inactive dead Daily dpkg database backup service
+  e2scrub_all.service                         loaded    inactive dead Online ext4 Metadata Check for All Filesystems
+  e2scrub_reap.service                        loaded    inactive dead Remove Stale Online ext4 Metadata Check Snapshots
+  emergency.service                           loaded    inactive dead Emergency Shell
+  fstrim.service                              loaded    inactive dead Discard unused blocks on filesystems from /etc/fstab
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ systemctl --failed --no-pager
+  UNIT               LOAD   ACTIVE SUB    DESCRIPTION
+● getty@tty1.service loaded failed failed Getty on tty1
+
+Legend: LOAD   → Reflects whether the unit definition was properly loaded.
+        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
+        SUB    → The low-level unit activation state, values depend on unit type.
+
+1 loaded units listed.
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ echo running=$(systemctl list-units --type=service --state=running --no-legend | wc -l) inactive=$(systemctl list-units --type=service --all --state=inactive --no-legend | wc -l)
+running=14 inactive=93

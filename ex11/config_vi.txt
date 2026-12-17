@@ -1,0 +1,9 @@
+# config_vi.txt - arquivo criado no vi (DR2 TP3)
+[server]
+hostname = 127.0.0.1
+port = 8080   # porta HTTP
+log_level = info
+timeout = 30
+[database]
+hostname = localhost
+hostname = 127.0.0.1

@@ -1,0 +1,24 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# Intermediate build output (regenerate with tools/build_pdf.py)
+docs/relatorio.html
+docs/logs/.pane
+
+# Exercise 8: downloaded .deb and its extracted files (regenerate with apt-get download / dpkg-deb -x)
+ex08/pkgs/
+ex08/root/
+
+# Machine-specific helpers: bootctl extracted from systemd-boot-tools, docker -> Windows docker.exe
+tools/bin/
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+*:Zone.Identifier

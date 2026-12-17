@@ -1,0 +1,28 @@
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ apt show tree 2>/dev/null
+Package: tree
+Version: 2.3.1-1
+Priority: optional
+Section: universe/utils
+Origin: Ubuntu
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Florian Ernst <florian@debian.org>
+Bugs: https://bugs.launchpad.net/ubuntu/+filebug
+Installed-Size: 125 kB
+Depends: libc6 (>= 2.38)
+Homepage: http://oldmanprogrammer.net/source.php?dir=projects/tree
+Task: xubuntu-desktop, lubuntu-desktop, ubuntu-mate-core, ubuntu-mate-desktop, ubuntu-budgie-desktop-minimal, ubuntu-budgie-desktop, ubuntu-budgie-desktop-raspi, ubuntu-unity-desktop, ubuntucinnamon-desktop-minimal, ubuntucinnamon-desktop, ubuntucinnamon-desktop, ubuntucinnamon-desktop-raspi
+Download-Size: 53.5 kB
+APT-Sources: http://archive.ubuntu.com/ubuntu resolute/universe amd64 Packages
+Description: displays an indented directory tree, in color
+ Tree is a recursive directory listing command that produces a depth indented
+ listing of files, which is colorized ala dircolors if the LS_COLORS environment
+ variable is set and output is to tty.
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ apt-cache depends tree
+tree
+  Depends: libc6
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ apt-cache rdepends tree | head -5
+tree
+Reverse Depends:
+  bashbro
+  ubuntu-cuda-integrity-tests
+  sisu-complete

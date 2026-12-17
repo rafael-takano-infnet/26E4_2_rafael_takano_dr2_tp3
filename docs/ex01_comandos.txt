@@ -1,0 +1,75 @@
+EXERCÍCIO 1 - Programas, comandos e executáveis no Linux
+Ambiente: Ubuntu 26.04.1 LTS (WSL2, distro "Infnet"), bash 5.3.9
+Evidência: docs/screenshots/ex01_which_type_file.png
+
+Comandos escolhidos: cd, ls, ldd  (e python3 como exemplo extra)
+
+----------------------------------------------------------------------
+COMANDOS EXECUTADOS
+----------------------------------------------------------------------
+$ which cd ls ldd
+/usr/bin/ls
+/usr/bin/ldd
+
+$ type cd ; type ls ; type ldd        (shell interativo: bash -ic)
+cd is a shell builtin
+ls is aliased to `ls --color=auto'
+ldd is /usr/bin/ldd
+
+$ type -a ls ; type -a cd
+ls is aliased to `ls --color=auto'
+ls is /usr/bin/ls
+ls is /bin/ls
+cd is a shell builtin
+
+$ file $(which ls) ; file -L $(which ls)
+/usr/bin/ls: symbolic link to ../lib/cargo/bin/coreutils/ls
+/usr/bin/ls: ELF 64-bit LSB pie executable, x86-64, ... dynamically linked,
+             interpreter /lib64/ld-linux-x86-64.so.2, ... stripped
+
+$ file -L $(which ldd) ; head -1 $(which ldd)
+/usr/bin/ldd: Bourne-Again shell script, ASCII text executable
+#!/bin/bash
+
+$ file /usr/bin/python3 ; file -L /usr/bin/python3
+/usr/bin/python3: symbolic link to python3.14
+/usr/bin/python3: ELF 64-bit LSB executable, x86-64, ... dynamically linked
+
+----------------------------------------------------------------------
+RESUMO
+----------------------------------------------------------------------
+Comando | which          | type                         | file                              | Categoria
+--------+----------------+------------------------------+-----------------------------------+-----------------------------
+cd      | (nada)         | shell builtin                | não se aplica (não há arquivo)    | comando interno do shell
+ls      | /usr/bin/ls    | alias -> ls --color=auto,    | symlink -> binário ELF 64-bit     | alias + binário compilado
+        |                | depois /usr/bin/ls           | (uutils coreutils, Rust)          |
+ldd     | /usr/bin/ldd   | /usr/bin/ldd (arquivo)       | Bourne-Again shell script (#!)    | script interpretado
+python3 | /usr/bin/python3 | /usr/bin/python3           | symlink -> ELF 64-bit             | binário compilado (interpretador)
+
+----------------------------------------------------------------------
+CONCLUSÕES TÉCNICAS
+----------------------------------------------------------------------
+1. "which" só procura arquivos executáveis nos diretórios do $PATH. Por isso não
+   retorna nada para "cd": um builtin não existe como arquivo, é código do próprio
+   bash. (cd PRECISA ser builtin: um processo filho não consegue alterar o
+   diretório corrente do processo pai.)
+
+2. "type" responde a partir do ponto de vista do shell, na ordem real de
+   resolução: alias -> palavra reservada -> função -> builtin -> arquivo no PATH.
+   Para "ls", o alias definido no ~/.bashrc vence; "type -a" mostra que por trás
+   existe /usr/bin/ls (e /bin/ls, pois /bin é symlink para /usr/bin no Ubuntu).
+   Aliases só existem em shells interativos, por isso foi usado "bash -ic".
+
+3. "file" inspeciona o conteúdo (magic numbers) e não a extensão:
+   - ls  -> link simbólico; seguindo-o (-L) chega-se a um ELF 64-bit PIE. Neste
+     Ubuntu 26.04 o coreutils é a implementação em Rust (uutils), instalada em
+     /usr/lib/cargo/bin/coreutils/ - um único binário multi-chamada.
+   - ldd -> texto com shebang "#!/bin/bash": o kernel lê o "#!" e executa o
+     interpretador indicado, passando o script como argumento.
+   - python3 -> ELF dinamicamente ligado: o kernel carrega o loader
+     /lib64/ld-linux-x86-64.so.2, que resolve as bibliotecas compartilhadas.
+
+4. Impacto prático: em automação/depuração é preciso saber qual "ls" será
+   executado (alias x binário); em segurança, a ordem do PATH e aliases podem
+   ser usados para sequestrar comandos; no empacotamento, binários dependem de
+   bibliotecas (ldd) enquanto scripts dependem do interpretador do shebang.

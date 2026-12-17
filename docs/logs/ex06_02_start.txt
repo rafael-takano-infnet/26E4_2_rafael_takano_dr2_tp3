@@ -1,0 +1,18 @@
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ systemctl --user start tp3-heartbeat
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ sleep 6; systemctl --user status tp3-heartbeat --no-pager -n 4
+● tp3-heartbeat.service - TP3 Heartbeat - servico nao critico de demonstracao
+     Loaded: loaded (/home/yorhadev/.config/systemd/user/tp3-heartbeat.service; disabled; preset: enabled)
+     Active: active (running) since Wed 2026-12-16 21:02:49 -03; 6s ago
+ Invocation: 9f4db69776ec48538c7ead9c2f57899e
+   Main PID: 18652 (bash)
+      Tasks: 2 (limit: 33667)
+     Memory: 2.2M (peak: 3M)
+        CPU: 21ms
+     CGroup: /user.slice/user-1000.slice/user@1000.service/app.slice/tp3-heartbeat.service
+             ├─18652 bash /home/yorhadev/projects/26E4_2_rafael_takano_dr2_tp3/ex06_ex07/tp3-heartbeat.sh
+             └─18670 sleep 5
+
+Dec 16 21:02:49 DESKTOP-L9N6FJR systemd[370]: Started tp3-heartbeat.service - TP3 Heartbeat - servico nao critico de demonstracao.
+Dec 16 21:02:49 DESKTOP-L9N6FJR tp3-heartbeat.sh[18652]: tp3-heartbeat iniciado (PID 18652)
+Dec 16 21:02:49 DESKTOP-L9N6FJR tp3-heartbeat.sh[18652]: heartbeat 21:02:49
+Dec 16 21:02:54 DESKTOP-L9N6FJR tp3-heartbeat.sh[18652]: heartbeat 21:02:54

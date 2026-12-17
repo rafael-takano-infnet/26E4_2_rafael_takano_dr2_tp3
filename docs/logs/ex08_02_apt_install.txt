@@ -1,0 +1,43 @@
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ apt install tree 2>&1 | tail -2   # sem root
+Error: Could not open lock file /var/lib/dpkg/lock-frontend - open (13: Permission denied)
+Error: Unable to acquire the dpkg frontend lock (/var/lib/dpkg/lock-frontend), are you root?
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ apt-get install -s tree | tail -4  # simulacao: resolucao de dependencias
+  tree
+0 upgraded, 1 newly installed, 0 to remove and 53 not upgraded.
+Inst tree (2.3.1-1 Ubuntu:26.04/resolute [amd64])
+Conf tree (2.3.1-1 Ubuntu:26.04/resolute [amd64])
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ cd ex08/pkgs && apt-get download tree 2>&1 | tail -1 && ls -l *.deb
+Fetched 53.5 kB in 1s (55.1 kB/s)
+-rw-r--r-- 1 yorhadev yorhadev 53550 Feb  3  2026 tree_2.3.1-1_amd64.deb
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ dpkg -I ex08/pkgs/tree_*.deb | sed -n '1,20p'
+ new Debian package, version 2.0.
+ size 53550 bytes: control archive=737 bytes.
+     580 bytes,    14 lines      control
+     367 bytes,     6 lines      md5sums
+ Package: tree
+ Version: 2.3.1-1
+ Architecture: amd64
+ Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+ Original-Maintainer: Florian Ernst <florian@debian.org>
+ Installed-Size: 122
+ Depends: libc6 (>= 2.38)
+ Section: utils
+ Priority: optional
+ Homepage: http://oldmanprogrammer.net/source.php?dir=projects/tree
+ Description: displays an indented directory tree, in color
+  Tree is a recursive directory listing command that produces a depth indented
+  listing of files, which is colorized ala dircolors if the LS_COLORS environment
+  variable is set and output is to tty.
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ dpkg-deb -x ex08/pkgs/tree_*.deb ex08/root && find ex08/root -type f | head
+ex08/root/usr/bin/tree
+ex08/root/usr/share/doc/tree/README.gz
+ex08/root/usr/share/doc/tree/copyright
+ex08/root/usr/share/doc/tree/TODO
+ex08/root/usr/share/doc/tree/changelog.Debian.gz
+ex08/root/usr/share/man/man1/tree.1.gz
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ ex08/root/usr/bin/tree -L 1 ex06_ex07
+ex06_ex07
+├── tp3-heartbeat.service
+└── tp3-heartbeat.sh
+
+1 directory, 2 files

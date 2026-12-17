@@ -1,0 +1,32 @@
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ echo 'CONTROL GROUP / TASKS / %CPU / MEMORY / INPUT/s / OUTPUT/s'; systemd-cgtop --batch --iterations=2 --delay=1 --depth=1 | awk 'f; /^$/{f=1}'
+CONTROL GROUP / TASKS / %CPU / MEMORY / INPUT/s / OUTPUT/s
+/                                   -  111.8        -     2.3M     4.6M
+system.slice                      315   79.3     3.7G     2.3M     2.7M
+docker                            282    9.1     1.1G       0B    23.9K
+init.scope                        290    8.7     2.9G        -        -
+restricted                         16    0.0   275.4M       0B    11.9K
+dev-hugepages.mount                 -      -     1.3M        -        -
+dev-mqueue.mount                    -      -     352K        -        -
+sys-fs-fuse-connections.mount       -      -       8K        -        -
+sys-kernel-config.mount             -      -       8K        -        -
+sys-kernel-debug.mount              -      -     408K        -        -
+sys-kernel-tracing.mount            -      -     628K        -        -
+user.slice                         36      -    84.3M        -        -
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ systemd-cgtop --batch --iterations=2 --delay=1 --depth=2 -c system.slice | awk 'f; /^$/{f=1}' | head -8   # ordenado por CPU
+system.slice                                             316   78.8     3.7G     3.9K     3.5M
+system.slice/apt-daily-upgrade.service                    11   78.6   257.1M        -        -
+system.slice/dbus.service                                  5    0.2     9.6M        -        -
+system.slice/polkit.service                               17    0.1     8.2M        -        -
+system.slice/packagekit.service                            9    0.1    17.2M        -        -
+system.slice/systemd-logind.service                        5    0.1    11.9M        -        -
+system.slice/chrony.service                               15      -    41.2M        -        -
+system.slice/cron.service                                  5      -     2.1M        -        -
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ systemd-cgtop --batch --iterations=2 --delay=1 --depth=2 -m system.slice | awk 'f; /^$/{f=1}' | head -8   # ordenado por memoria
+system.slice                                             315   59.8     3.7G   590.1K     4.7M
+system.slice/apt-daily-upgrade.service                    10   56.1   251.9M        -        -
+system.slice/snapd.service                                29      -   181.9M        -        -
+system.slice/networkd-dispatcher.service                   5      -   108.2M        -        -
+system.slice/snap.cups.cupsd.service                       7      -    97.1M        -        -
+system.slice/wsl-pro.service                               8      -    84.1M        -        -
+system.slice/snap.cups.cups-browsed.service               10      -    83.4M        -        -
+system.slice/unattended-upgrades.service                  10      -    82.3M        -        -

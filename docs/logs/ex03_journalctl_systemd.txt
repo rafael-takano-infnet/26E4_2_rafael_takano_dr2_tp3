@@ -1,0 +1,17 @@
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ journalctl -b _PID=1 --no-pager -o short-monotonic | grep -E 'systemd 2|Detected|Hostname|Reached target|Startup finished' | head -30 | cut -c1-160
+[    2.814703] DESKTOP-L9N6FJR systemd[1]: Reached target local-fs-pre.target - Preparation for Local File Systems.
+[    2.814946] DESKTOP-L9N6FJR systemd[1]: Reached target local-fs.target - Local File Systems.
+[    2.930841] DESKTOP-L9N6FJR systemd[1]: Reached target nss-lookup.target - Host and Network Name Lookups.
+[    3.012374] DESKTOP-L9N6FJR systemd[1]: Reached target sysinit.target - System Initialization.
+[    3.015162] DESKTOP-L9N6FJR systemd[1]: Reached target paths.target - Path Units.
+[    3.015290] DESKTOP-L9N6FJR systemd[1]: Reached target timers.target - Timer Units.
+[    3.173308] DESKTOP-L9N6FJR systemd[1]: Listening on systemd-hostnamed.socket - Hostname Service Socket.
+[    3.196616] DESKTOP-L9N6FJR systemd[1]: Reached target sockets.target - Socket Units.
+[    3.196866] DESKTOP-L9N6FJR systemd[1]: Reached target basic.target - Basic System.
+[    3.240969] DESKTOP-L9N6FJR systemd[1]: Reached target getty-pre.target - Preparation for Logins.
+[    3.273300] DESKTOP-L9N6FJR systemd[1]: Reached target getty.target - Login Prompts.
+[    3.846443] DESKTOP-L9N6FJR systemd[1]: Reached target multi-user.target - Multi-User System.
+[    3.846729] DESKTOP-L9N6FJR systemd[1]: Reached target graphical.target - Graphical Interface.
+[    3.864174] DESKTOP-L9N6FJR systemd[1]: Startup finished in 1.357s.
+[  636.778227] DESKTOP-L9N6FJR systemd[1]: Reached target network-online.target - Network is Online.
+[  770.112247] DESKTOP-L9N6FJR systemd[1]: Reached target sockets.target - Socket Units.

@@ -1,0 +1,20 @@
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ cat ex06_ex07/tp3-heartbeat.service
+[Unit]
+Description=TP3 Heartbeat - servico nao critico de demonstracao
+
+[Service]
+Type=simple
+ExecStart=/home/yorhadev/projects/26E4_2_rafael_takano_dr2_tp3/ex06_ex07/tp3-heartbeat.sh
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ cp ex06_ex07/tp3-heartbeat.service ~/.config/systemd/user/
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ systemctl --user daemon-reload
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ systemctl --user status tp3-heartbeat --no-pager
+○ tp3-heartbeat.service - TP3 Heartbeat - servico nao critico de demonstracao
+     Loaded: loaded (/home/yorhadev/.config/systemd/user/tp3-heartbeat.service; disabled; preset: enabled)
+     Active: inactive (dead)
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ systemctl stop cron.service --no-ask-password  # servico de sistema exige root
+Failed to stop cron.service: Access denied as the requested operation requires interactive authentication. However, interactive authentication has not been enabled by the calling program.
+See system logs and 'systemctl status cron.service' for details.

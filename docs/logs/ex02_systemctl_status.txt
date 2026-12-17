@@ -1,0 +1,33 @@
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ systemctl status --no-pager | head -8
+● DESKTOP-L9N6FJR
+    State: degraded
+    Units: 438 loaded (incl. loaded aliases)
+     Jobs: 0 queued
+   Failed: 1 units
+    Since: Wed 2026-12-16 20:47:02 -03; 14min ago
+  systemd: 259.5-0ubuntu3.4
+  Tainted: unmerged-bin
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ systemctl status --no-pager | grep -E '(├|└)─[a-zA-Z@0-9_.-]+\.(slice|scope|service)$' | head -40
+           ├─init.scope
+           ├─system.slice
+           │ ├─chrony.service
+           │ ├─cron.service
+           │ ├─dbus.service
+           │ ├─networkd-dispatcher.service
+           │ ├─packagekit.service
+           │ ├─polkit.service
+           │ ├─rsyslog.service
+           │ ├─systemd-journald.service
+           │ ├─systemd-logind.service
+           │ ├─systemd-resolved.service
+           │ ├─systemd-udevd.service
+           │ └─unattended-upgrades.service
+           └─user.slice
+             ├─user-0.slice
+             │ ├─session-c3.scope
+             │ └─user@0.service
+             │   └─init.scope
+             └─user-1000.slice
+               ├─session-c1.scope
+               └─user@1000.service
+                 └─init.scope

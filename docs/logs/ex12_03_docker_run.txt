@@ -1,0 +1,13 @@
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3/ex12$ docker run --rm tp3-app:1.0 python -c 'import socket,os;print("one-shot:", socket.gethostname(), "uid", os.getuid())'
+one-shot: 5c02e4425bd6 uid 1000
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3/ex12$ docker run -d --name tp3-web -p 8088:8000 --memory=128m --cpus=0.5 tp3-app:1.0
+9736e03221e1d230cce5f6d64209d93db64bfd1057c3f89cc8646e6786678015
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3/ex12$ sleep 2; curl -s http://localhost:8088/
+Ola do container DR2 TP3!
+hostname=9736e03221e1
+pid=1
+python=3.13.18
+kernel=6.6.114.1-microsoft-standard-WSL2
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3/ex12$ docker logs tp3-web
+Servidor ouvindo na porta 8000
+172.17.0.1 - - [17/Dec/2026 00:07:28] "GET / HTTP/1.1" 200 -

@@ -1,0 +1,13 @@
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ lsns -o NS,TYPE,NPROCS,PID,USER,COMMAND | cut -c1-130
+        NS TYPE   NPROCS   PID USER     COMMAND
+4026531834 time       28   325 yorhadev -bash
+4026531835 cgroup     28   325 yorhadev -bash
+4026531837 user       28   325 yorhadev -bash
+4026531840 net        28   325 yorhadev -bash
+4026532212 ipc        28   325 yorhadev -bash
+4026532223 mnt        28   325 yorhadev -bash
+4026532224 uts        28   325 yorhadev -bash
+4026532225 pid        28   325 yorhadev -bash
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ lsns -t net -o NS,TYPE,NPROCS,PID,USER,COMMAND | cut -c1-130
+        NS TYPE NPROCS   PID USER     COMMAND
+4026531840 net      28   325 yorhadev -bash

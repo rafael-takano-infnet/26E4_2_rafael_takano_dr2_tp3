@@ -1,0 +1,34 @@
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ systemctl status cron.service --no-pager -n 8
+● cron.service - Regular background program processing daemon
+     Loaded: loaded (/usr/lib/systemd/system/cron.service; enabled; preset: enabled)
+     Active: active (running) since Wed 2026-12-16 20:47:03 -03; 15min ago
+ Invocation: 9a0268ffc34842b5be1a497a961d42a6
+       Docs: man:cron(8)
+   Main PID: 130 (cron)
+      Tasks: 5 (limit: 33667)
+     Memory: 2.1M (peak: 3.7M)
+        CPU: 40ms
+     CGroup: /system.slice/cron.service
+             └─130 /usr/sbin/cron -f -P
+
+Dec 16 20:47:03 DESKTOP-L9N6FJR systemd[1]: Started cron.service - Regular background program processing daemon.
+Dec 16 20:47:03 DESKTOP-L9N6FJR (cron)[130]: cron.service: Referenced but unset environment variable evaluates to an empty string: EXTRA_OPTS
+Dec 16 20:47:03 DESKTOP-L9N6FJR cron[130]: (CRON) INFO (pidfile fd = 3)
+Dec 16 20:47:03 DESKTOP-L9N6FJR cron[130]: (CRON) INFO (Running @reboot jobs)
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ systemctl show cron.service -p MainPID -p ActiveState -p SubState -p UnitFileState -p ExecMainStartTimestamp -p FragmentPath
+ActiveState=active
+SubState=running
+FragmentPath=/usr/lib/systemd/system/cron.service
+UnitFileState=enabled
+MainPID=130
+ExecMainStartTimestamp=Wed 2026-12-16 20:47:03 -03
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ ps -o pid,ppid,user,etime,cmd -p $(systemctl show -p MainPID --value cron)
+    PID    PPID USER         ELAPSED CMD
+    130       1 root           15:28 /usr/sbin/cron -f -P
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ journalctl -u cron.service -n 5 --no-pager
+Dec 09 01:17:01 DESKTOP-L9N6FJR CRON[2136]: pam_unix(cron:session): session closed for user root
+-- Boot 957b33b9f8314127bfd376f7416fccdb --
+Dec 16 20:47:03 DESKTOP-L9N6FJR systemd[1]: Started cron.service - Regular background program processing daemon.
+Dec 16 20:47:03 DESKTOP-L9N6FJR (cron)[130]: cron.service: Referenced but unset environment variable evaluates to an empty string: EXTRA_OPTS
+Dec 16 20:47:03 DESKTOP-L9N6FJR cron[130]: (CRON) INFO (pidfile fd = 3)
+Dec 16 20:47:03 DESKTOP-L9N6FJR cron[130]: (CRON) INFO (Running @reboot jobs)

@@ -1,0 +1,15 @@
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ apt search --names-only '^tree$' 2>/dev/null
+Sorting...
+Full Text Search...
+tree/resolute 2.3.1-1 amd64
+  displays an indented directory tree, in color
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ apt search 'directory tree' 2>/dev/null | grep -A1 -E '^tree/'
+tree/resolute 2.3.1-1 amd64
+  displays an indented directory tree, in color
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ apt-cache policy tree
+tree:
+  Installed: (none)
+  Candidate: 2.3.1-1
+  Version table:
+     2.3.1-1 500
+        500 http://archive.ubuntu.com/ubuntu resolute/universe amd64 Packages

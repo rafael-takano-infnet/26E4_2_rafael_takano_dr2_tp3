@@ -1,0 +1,10 @@
+[Unit]
+Description=TP3 Heartbeat - servico nao critico de demonstracao
+
+[Service]
+Type=simple
+ExecStart=/home/yorhadev/projects/26E4_2_rafael_takano_dr2_tp3/ex06_ex07/tp3-heartbeat.sh
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

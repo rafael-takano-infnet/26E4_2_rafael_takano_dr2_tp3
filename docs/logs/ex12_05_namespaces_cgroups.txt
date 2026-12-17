@@ -1,0 +1,24 @@
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3/ex12$ docker inspect tp3-web --format 'PID(host)={{.State.Pid}} Memory={{.HostConfig.Memory}} NanoCpus={{.HostConfig.NanoCpus}}'
+PID(host)=5960 Memory=134217728 NanoCpus=500000000
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3/ex12$ docker exec tp3-web sh -c 'echo hostname=$(hostname); ps; ls -l /proc/1/ns | awk "NR>1{print \$9,\$11}"'
+hostname=9736e03221e1
+PID   USER     TIME  COMMAND
+    1 appuser   0:00 python -u app.py
+    7 appuser   0:00 sh -c echo hostname=$(hostname); ps; ls -l /proc/1/ns | awk "NR>1{print \$9,\$11}"
+   14 appuser   0:00 ps
+cgroup cgroup:[4026532650]
+ipc ipc:[4026532644]
+mnt mnt:[4026532569]
+net net:[4026532657]
+pid pid:[4026532647]
+pid_for_children pid:[4026532647]
+time time:[4026533301]
+time_for_children time:[4026533301]
+user user:[4026531837]
+uts uts:[4026532577]
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3/ex12$ docker exec tp3-web sh -c 'cat /proc/1/cgroup; echo memory.max=$(cat /sys/fs/cgroup/memory.max) cpu.max=$(cat /sys/fs/cgroup/cpu.max)'
+0::/
+memory.max=134217728 cpu.max=50000 100000
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3/ex12$ docker stats --no-stream tp3-web
+CONTAINER ID   NAME      CPU %     MEM USAGE / LIMIT   MEM %     NET I/O        BLOCK I/O   PIDS
+9736e03221e1   tp3-web   0.01%     11.04MiB / 128MiB   8.63%     1.7kB / 837B   0B / 0B     1

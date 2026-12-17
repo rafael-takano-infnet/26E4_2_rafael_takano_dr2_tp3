@@ -1,0 +1,17 @@
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ systemctl --user start tp3-heartbeat; systemctl --user show tp3-heartbeat -p MainPID
+MainPID=18685
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ systemctl --user restart tp3-heartbeat; systemctl --user show tp3-heartbeat -p MainPID
+MainPID=18690
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ sleep 2; journalctl --user -u tp3-heartbeat --no-pager -n 12 | cut -c1-150
+Dec 16 21:02:55 DESKTOP-L9N6FJR tp3-heartbeat.sh[18652]: tp3-heartbeat recebeu SIGTERM, encerrando (PID 18652)
+Dec 16 21:02:55 DESKTOP-L9N6FJR systemd[370]: Stopping tp3-heartbeat.service - TP3 Heartbeat - servico nao critico de demonstracao...
+Dec 16 21:02:55 DESKTOP-L9N6FJR systemd[370]: Stopped tp3-heartbeat.service - TP3 Heartbeat - servico nao critico de demonstracao.
+Dec 16 21:02:55 DESKTOP-L9N6FJR systemd[370]: Started tp3-heartbeat.service - TP3 Heartbeat - servico nao critico de demonstracao.
+Dec 16 21:02:55 DESKTOP-L9N6FJR tp3-heartbeat.sh[18685]: tp3-heartbeat iniciado (PID 18685)
+Dec 16 21:02:55 DESKTOP-L9N6FJR systemd[370]: Stopping tp3-heartbeat.service - TP3 Heartbeat - servico nao critico de demonstracao...
+Dec 16 21:02:55 DESKTOP-L9N6FJR tp3-heartbeat.sh[18685]: heartbeat
+Dec 16 21:02:55 DESKTOP-L9N6FJR tp3-heartbeat.sh[18685]: tp3-heartbeat recebeu SIGTERM, encerrando (PID 18685)
+Dec 16 21:02:55 DESKTOP-L9N6FJR systemd[370]: Stopped tp3-heartbeat.service - TP3 Heartbeat - servico nao critico de demonstracao.
+Dec 16 21:02:55 DESKTOP-L9N6FJR systemd[370]: Started tp3-heartbeat.service - TP3 Heartbeat - servico nao critico de demonstracao.
+Dec 16 21:02:55 DESKTOP-L9N6FJR tp3-heartbeat.sh[18690]: tp3-heartbeat iniciado (PID 18690)
+Dec 16 21:02:55 DESKTOP-L9N6FJR tp3-heartbeat.sh[18690]: heartbeat 21:02:55

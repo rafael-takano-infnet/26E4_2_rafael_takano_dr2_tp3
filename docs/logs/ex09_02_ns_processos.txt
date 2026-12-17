@@ -1,0 +1,39 @@
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ ls -l /proc/self/ns | awk 'NR>1{print $9, $10, $11}'
+cgroup -> cgroup:[4026531835]
+ipc -> ipc:[4026532212]
+mnt -> mnt:[4026532223]
+net -> net:[4026531840]
+pid -> pid:[4026532225]
+pid_for_children -> pid:[4026532225]
+time -> time:[4026531834]
+time_for_children -> time:[4026531834]
+user -> user:[4026531837]
+uts -> uts:[4026532224]
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ ps -u $USER -o pid,pidns,netns,mntns,utsns,userns,comm | head -15
+    PID      PIDNS      NETNS      MNTNS      UTSNS     USERNS COMMAND
+    325 4026532225 4026531840 4026532223 4026532224 4026531837 bash
+    370          -          -          -          -          - systemd
+    374          -          -          -          -          - (sd-pam)
+    401 4026532225 4026531840 4026532223 4026532224 4026531837 bash
+    454          -          -          -          -          - ssh-agent
+    535          -          -          -          -          - ssh-agent
+   1205          -          -          -          -          - ssh-agent
+   1671          -          -          -          -          - ssh-agent
+   2518 4026532225 4026531840 4026532223 4026532224 4026531837 sh
+   2519 4026532225 4026531840 4026532223 4026532224 4026531837 sh
+   2525 4026532225 4026531840 4026532223 4026532224 4026531837 sh
+   2529 4026532225 4026531840 4026532223 4026532224 4026531837 MainThread
+   2543 4026532225 4026531840 4026532223 4026532224 4026531837 MainThread
+   2570 4026532225 4026531840 4026532223 4026532224 4026531837 MainThread
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ lsns -p $(systemctl --user show -p MainPID --value tp3-heartbeat) -o NS,TYPE,NPROCS,PID
+        NS TYPE   NPROCS   PID
+4026531834 time       27   325
+4026531835 cgroup     27   325
+4026531837 user       27   325
+4026531840 net        27   325
+4026532212 ipc        27   325
+4026532223 mnt        27   325
+4026532224 uts        27   325
+4026532225 pid        27   325
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ ls -l /proc/1/ns/ 2>&1 | tail -2   # namespaces do PID 1 (root) exigem privilegio
+ls: cannot open directory '/proc/1/ns/': Permission denied

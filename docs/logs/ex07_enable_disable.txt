@@ -1,0 +1,27 @@
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ systemctl --user is-enabled tp3-heartbeat
+disabled
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ systemctl --user enable tp3-heartbeat
+Created symlink '/home/yorhadev/.config/systemd/user/default.target.wants/tp3-heartbeat.service' → '/home/yorhadev/.config/systemd/user/tp3-heartbeat.service'.
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ systemctl --user daemon-reload
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ systemctl --user is-enabled tp3-heartbeat; ls -l ~/.config/systemd/user/default.target.wants/ | grep tp3
+enabled
+lrwxrwxrwx 1 yorhadev yorhadev 57 Dec 16 21:03 tp3-heartbeat.service -> /home/yorhadev/.config/systemd/user/tp3-heartbeat.service
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ systemctl --user list-unit-files tp3-heartbeat.service --no-pager
+UNIT FILE             STATE   PRESET
+tp3-heartbeat.service enabled enabled
+
+1 unit files listed.
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ systemctl --user disable tp3-heartbeat; systemctl --user is-enabled tp3-heartbeat
+Removed '/home/yorhadev/.config/systemd/user/default.target.wants/tp3-heartbeat.service'.
+disabled
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ systemctl --user enable --now tp3-heartbeat; systemctl --user daemon-reload
+Created symlink '/home/yorhadev/.config/systemd/user/default.target.wants/tp3-heartbeat.service' → '/home/yorhadev/.config/systemd/user/tp3-heartbeat.service'.
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ systemctl --user status tp3-heartbeat --no-pager -n 0 | head -4
+● tp3-heartbeat.service - TP3 Heartbeat - servico nao critico de demonstracao
+     Loaded: loaded (/home/yorhadev/.config/systemd/user/tp3-heartbeat.service; enabled; preset: enabled)
+     Active: active (running) since Wed 2026-12-16 21:02:55 -03; 8s ago
+ Invocation: eb86e74d1d9d4080b7b8607d022642a8
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ systemctl is-enabled cron.service apt-daily.timer getty@tty1.service
+enabled
+enabled
+enabled

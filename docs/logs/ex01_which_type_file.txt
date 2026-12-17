@@ -1,0 +1,21 @@
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ which cd ls ldd
+/usr/bin/ls
+/usr/bin/ldd
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ bash -ic 'type cd; type ls; type ldd' 2>/dev/null | grep -v 'Agent pid'
+cd is a shell builtin
+ls is aliased to `ls --color=auto'
+ldd is /usr/bin/ldd
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ bash -ic 'type -a ls; type -a cd' 2>/dev/null | grep -v 'Agent pid'
+ls is aliased to `ls --color=auto'
+ls is /usr/bin/ls
+ls is /bin/ls
+cd is a shell builtin
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ file $(which ls); file -L $(which ls)
+/usr/bin/ls: symbolic link to ../lib/cargo/bin/coreutils/ls
+/usr/bin/ls: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=8f9c19ea5405b41595d974c61e8930bebc65f268, for GNU/Linux 3.2.0, stripped
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ file -L $(which ldd); head -1 $(which ldd)
+/usr/bin/ldd: Bourne-Again shell script, ASCII text executable
+#!/bin/bash
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ file /usr/bin/python3; file -L /usr/bin/python3
+/usr/bin/python3: symbolic link to python3.14
+/usr/bin/python3: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=d2df22508afe0934bbc41f972db72d910a8a21b2, for GNU/Linux 3.2.0, stripped

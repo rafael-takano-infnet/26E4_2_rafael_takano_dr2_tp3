@@ -1,0 +1,39 @@
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ journalctl -b -u systemd-journald -u systemd-logind -u systemd-resolved -u cron --no-pager | head -25 | cut -c1-160
+Dec 16 20:47:02 DESKTOP-L9N6FJR systemd-journald[43]: Collecting audit messages is disabled.
+Dec 16 20:47:02 DESKTOP-L9N6FJR systemd-journald[43]: Journal started
+Dec 16 20:47:02 DESKTOP-L9N6FJR systemd-journald[43]: Runtime Journal (/run/log/journal/41bb0c20ea614c93a576bfa8ff906eef) is 8M, max 1.3G, 1.3G free.
+Dec 16 20:47:02 DESKTOP-L9N6FJR systemd-journald[43]: Time spent on flushing to /var/log/journal/41bb0c20ea614c93a576bfa8ff906eef is 6.403ms for 459 entries.
+Dec 16 20:47:02 DESKTOP-L9N6FJR systemd-journald[43]: System Journal (/var/log/journal/41bb0c20ea614c93a576bfa8ff906eef) is 800.4M, max 4G, 3.2G free.
+Dec 16 20:47:02 DESKTOP-L9N6FJR systemd-journald[43]: Received client request to flush runtime journal.
+Dec 16 20:47:02 DESKTOP-L9N6FJR systemd-journald[43]: File /var/log/journal/41bb0c20ea614c93a576bfa8ff906eef/system.journal corrupted or uncleanly shut down, re
+Dec 16 20:47:02 DESKTOP-L9N6FJR systemd-resolved[69]: Positive Trust Anchors:
+Dec 16 20:47:02 DESKTOP-L9N6FJR systemd-resolved[69]: . IN DS 20326 8 2 e06d44b80b8f1d39a95c0b0d7c65d08458e880409bbc683457104237c7f8ec8d
+Dec 16 20:47:02 DESKTOP-L9N6FJR systemd-resolved[69]: . IN DS 38696 8 2 683d2d0acb8c9b712a1948b27f741219298d0a450d612c483af444a4c0fb2b16
+Dec 16 20:47:02 DESKTOP-L9N6FJR systemd-resolved[69]: Negative trust anchors: home.arpa 10.in-addr.arpa 16.172.in-addr.arpa 17.172.in-addr.arpa 18.172.in-addr.a
+Dec 16 20:47:02 DESKTOP-L9N6FJR systemd-resolved[69]: Using system hostname 'DESKTOP-L9N6FJR'.
+Dec 16 20:47:02 DESKTOP-L9N6FJR systemd[1]: Started systemd-resolved.service - Network Name Resolution.
+Dec 16 20:47:03 DESKTOP-L9N6FJR systemd[1]: Started cron.service - Regular background program processing daemon.
+Dec 16 20:47:03 DESKTOP-L9N6FJR (cron)[130]: cron.service: Referenced but unset environment variable evaluates to an empty string: EXTRA_OPTS
+Dec 16 20:47:03 DESKTOP-L9N6FJR cron[130]: (CRON) INFO (pidfile fd = 3)
+Dec 16 20:47:03 DESKTOP-L9N6FJR cron[130]: (CRON) INFO (Running @reboot jobs)
+Dec 16 20:47:03 DESKTOP-L9N6FJR systemd[1]: Starting systemd-logind.service - User Login Management...
+Dec 16 20:47:03 DESKTOP-L9N6FJR systemd-logind[146]: New seat seat0.
+Dec 16 20:47:03 DESKTOP-L9N6FJR systemd[1]: Started systemd-logind.service - User Login Management.
+Dec 16 20:47:04 DESKTOP-L9N6FJR systemd-logind[146]: New session 'c1' of user 'yorhadev' with class 'user' and type 'tty'.
+Dec 16 20:47:04 DESKTOP-L9N6FJR systemd-logind[146]: New session 'c2' of user 'yorhadev' with class 'manager' and type 'unspecified'.
+Dec 16 20:47:04 DESKTOP-L9N6FJR systemd-journald[43]: File /var/log/journal/41bb0c20ea614c93a576bfa8ff906eef/user-1000.journal corrupted or uncleanly shut down,
+Dec 16 20:56:02 DESKTOP-L9N6FJR systemd-resolved[69]: Clock change detected. Flushing caches.
+Dec 16 20:56:09 DESKTOP-L9N6FJR systemd-logind[146]: New session 'c3' of user 'root' with class 'user-early' and type 'tty'.
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ journalctl -b -p err --no-pager | tail -12 | cut -c1-160
+Dec 16 20:56:13 DESKTOP-L9N6FJR addgroup[5380]: The group `docker' already exists.
+Dec 16 20:56:13 DESKTOP-L9N6FJR addgroup[5385]: addgroup with two arguments is an unspecified operation.
+Dec 16 20:56:14 DESKTOP-L9N6FJR systemd[1]: Failed to start getty@tty1.service - Getty on tty1.
+Dec 16 20:56:15 DESKTOP-L9N6FJR unknown: WSL (2 - Interop) ERROR: operator():2747: systemctl is-active user@1000.service returned: failed
+Dec 16 20:56:16 DESKTOP-L9N6FJR unknown: WSL (2 - Interop) ERROR: operator():2747: systemctl is-active user@1000.service returned: failed
+Dec 16 20:56:16 DESKTOP-L9N6FJR unknown: WSL (2 - Interop) ERROR: operator():2747: systemctl is-active user@1000.service returned: failed
+Dec 16 20:56:17 DESKTOP-L9N6FJR unknown: WSL (2 - Interop) ERROR: operator():2747: systemctl is-active user@0.service returned: failed
+Dec 16 20:56:17 DESKTOP-L9N6FJR unknown: WSL (2 - Interop) ERROR: operator():2747: systemctl is-active user@0.service returned: failed
+Dec 16 20:56:17 DESKTOP-L9N6FJR unknown: WSL (2 - Interop) ERROR: operator():2747: systemctl is-active user@0.service returned: failed
+Dec 16 21:01:29 DESKTOP-L9N6FJR (ubuntu-insights)[17441]: ubuntu-insights-collect.service: Failed to set up mount namespacing: /root/.config: No such file or di
+Dec 16 21:01:29 DESKTOP-L9N6FJR (ubuntu-insights)[17441]: ubuntu-insights-collect.service: Failed at step NAMESPACE spawning /usr/bin/ubuntu-insights: No such f
+Dec 16 21:01:29 DESKTOP-L9N6FJR systemd[5228]: Failed to start ubuntu-insights-collect.service - "Collect platform report using Ubuntu Insights while respecting

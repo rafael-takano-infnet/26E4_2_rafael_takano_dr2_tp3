@@ -1,0 +1,28 @@
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ systemd-cgtop --batch -n 2 -d 1 -m --depth=5 /user.slice | head -12
+/user.slice                                                                        33      -    81.1M        -        -
+/user.slice/user-1000.slice                                                        21      -    67.5M        -        -
+/user.slice/user-1000.slice/session-c1.scope                                       17      -    46.4M        -        -
+/user.slice/user-1000.slice/user@1000.service                                       4      -    20.8M        -        -
+/user.slice/user-0.slice                                                           12      -    13.6M        -        -
+/user.slice/user-0.slice/session-c2.scope                                           8      -     6.8M        -        -
+/user.slice/user-0.slice/user@0.service                                             2      -       5M        -        -
+/user.slice/user-1000.slice/user@1000.service/init.scope                            2      -     3.1M        -        -
+/user.slice/user-0.slice/user@0.service/init.scope                                  2      -     2.6M        -        -
+/user.slice/user-1000.slice/user@1000.service/app.slice                             2      -     2.3M        -        -
+/user.slice/user-1000.slice/user@1000.service/app.slice/tp3-heartbeat.service       2      -     2.2M        -        -
+/user.slice/user-0.slice/session-c3.scope                                           2      -     1.6M        -        -
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ cat /proc/$(systemctl --user show -p MainPID --value tp3-heartbeat)/cgroup
+0::/user.slice/user-1000.slice/user@1000.service/app.slice/tp3-heartbeat.service
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ systemctl --user show tp3-heartbeat -p ControlGroup -p MemoryCurrent -p CPUUsageNSec -p TasksCurrent
+ControlGroup=/user.slice/user-1000.slice/user@1000.service/app.slice/tp3-heartbeat.service
+MemoryCurrent=2371584
+CPUUsageNSec=209655000
+TasksCurrent=2
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ systemd-run --user --scope -p MemoryMax=64M -p CPUQuota=20% --unit=tp3-limitado2 sleep 30 & sleep 1; D=/sys/fs/cgroup$(systemctl --user show -p ControlGroup --value tp3-limitado2.scope); echo $D; echo memory.max=$(cat $D/memory.max) cpu.max="$(cat $D/cpu.max)" procs=$(cat $D/cgroup.procs)
+Running as unit: tp3-limitado2.scope; invocation ID: df66c767930a4f6fba83606da7af85b1
+/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/tp3-limitado2.scope
+memory.max=67108864 cpu.max=20000 100000 procs=19476
+yorhadev@Infnet:~/projects/26E4_2_rafael_takano_dr2_tp3$ systemd-cgtop --batch -n 1 --depth=10 2>/dev/null | awk '/^docker\/[0-9a-f]+ /{printf "%-22s tasks=%-4s mem=%s\n", substr($1,1,20)"..", $2, $4}'
+docker/22d85f4787b98.. tasks=259  mem=1G
+docker/9748d0faee189.. tasks=13   mem=68.6M
+docker/fefc6f591cd7b.. tasks=5    mem=21.8M

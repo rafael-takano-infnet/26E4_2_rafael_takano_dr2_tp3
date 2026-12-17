@@ -1,0 +1,24 @@
+yorhadev@DESKTOP-L9N6FJR:~/projects/26E4_2_rafael_takano_dr2_tp3$ cat -n ex11/config_vi.txt
+     1	# config_vi.txt - arquivo criado no vi (DR2 TP3)
+     2	[server]
+     3	hostname = 127.0.0.1
+     4	port = 8080   # porta HTTP
+     5	log_level = info
+     6	timeout = 30
+     7	[database]
+     8	hostname = localhost
+     9	hostname = 127.0.0.1
+yorhadev@DESKTOP-L9N6FJR:~/projects/26E4_2_rafael_takano_dr2_tp3$ cat -v ex11/vi_keystrokes.log | fold -w 100;
+ echo
+:set number hlsearch^Mi[server]^Mhost = 127.0.0.1^Mport = 8080^Mlog_level = info^M[database]^Mhost =
+ localhost^Muser = admin^MM-^@kb^[M-^@M-}5ggO# config_vi.txt - arquivo criado no vi (DR2 TP3)^[M-^@M
+-}5/log_level^Motimeout = 30^[M-^@M-}5/port^M$a   # porta HTTP^[M-^@M-}5/^host = 127^MyyGp/^user^Mdd
+u^Rgg/log_level^M:%s/\<host\>/hostname/g^M:wq^M
+yorhadev@DESKTOP-L9N6FJR:~/projects/26E4_2_rafael_takano_dr2_tp3$
+
+
+
+
+
+
+
